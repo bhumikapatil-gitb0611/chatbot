@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SchemeStream — Dashboard</title>
+  <script src="https://kit.fontawesome.com/97ebdf5864.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="landing.css" />
+</head>
+<body>
+  <div class="background"></div>
+
+  <div class="dashboard-container">
+    <div class="dashboard-box">
+      <h1>Welcome, <span id="userName">User</span> 👋</h1>
+      <p class="subtitle">Explore, Connect, and Discover Schemes that fit you best.</p>
+
+      <div class="button-group">
+        <button id="chatbotBtn"><i class="fa-solid fa-robot"></i> Open Chatbot</button>
+        <button id="profileBtn"><i class="fa-solid fa-user"></i> Profile</button>
+        <button id="logoutBtn" class="logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    // Firebase imports
+    import { initializeA

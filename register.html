@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SchemeStream — Register</title>
+  <link rel="stylesheet" href="register.css" />
+  <script src="https://kit.fontawesome.com/97ebdf5864.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="container">
+    <h2>Register</h2>
+
+    <form id="registerForm" onsubmit="return false;">
+      <div class="form-group">
+        <input id="fullname" type="text" required />
+        <label for="fullname">Full Name</label>
+        <i class="fa-solid fa-user"></i>
+      </div>
+
+      <div class="form-group">
+        <input id="regEmail" type="email" required />
+        <label for="regEmail">Email</label>
+        <i class="fa-solid fa-envelope"></i>
+      </div>
+
+      <div class="form-group">
+        <input id="mobile" type="tel" pattern="[0-9]{10}" required />
+        <label for="mobile">Mobile Number</label>
+        <i class="fa-solid fa-phone"></i>
+      </div>
+
+      <div class="form-group">
+        <input id="regPassword" type="password" required minlength="6" />
+        <label for="regPassword">Password</label>
+        <i class="fa-solid fa-lock"></i>
+      </div>
+
+      <div class="form-group">
+        <input id="confirmPassword" type="password" required minlength="6" />
+        <label for="confirmPassword">Confirm Password</label>
+        <i class="fa-solid fa-lock"></i>
+      </div>
+
+      <input id="btn" type="submit" value="Register" />
+      <p>Already have an account? <a href="index.html">Login</a></p>
+      <div id="regMsg"></div>
+    </form>
+  </div>
+
+  <!-- Firebase Register Logic -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js';
+    import { getAuth, createUserWithEmailAndPassword } from 'https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js';
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBddNIrEZDDDFofGajGmzB-9KS1UaAP_Hw",
+      authDomain: "scheme-stream-auth.firebaseapp.com",
+      projectId: "scheme-stream-auth",
+      storageBucket: "scheme-stream-auth.appspot.com",
+      messagingSenderId: "92263212743",
+      appId: "1:92263212743:web:7cdb44e9804bc0c13b80e2",
+      measurementId: "G-4673T9LGD5"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    const registerBtn = document.getElementById('btn');
+    const regMsg = document.getElementById('regMsg');
+
+    registerBtn.addEventListener('click', async () => {
+      regMsg.textContent = '';
+      regMsg.style.color = 'red';
+
+      const fullname = document.getElementById('fullname').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      const mobile = document.getElementById('mobile').value.trim();
+      const password = document.getElementById('regPassword').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+
+      if (!fullname || !email || !mobile || !password || !confirmPassword) {
+        regMsg.textContent = 'Please fill out all required fields.';
+        return;
+      }
+      if (!/^\d{10}$/.test(mobile)) {
+        regMsg.textContent = 'Mobile number must be 10 digits.';
+        return;
+      }
+      if (password.length < 6) {
+        regMsg.textContent = 'Password must be at least 6 characters long.';
+        return;
+      }
+      if (password !== confirmPassword) {
+        regMsg.textContent = 'Passwords do not match.';
+        return;
+      }
+
+      try {
+        await createUserWithEmailAndPassword(auth, email, password);
+        regMsg.style.color = 'lightgreen';
+        regMsg.textContent = 'Account created! Redirecting...';
+        setTimeout(() => {
+          window.location.href = 'http://127.0.0.1:7860';
+        }, 1500);
+      } catch (error) {
+        regMsg.style.color = '#ffb4b4';
+        regMsg.textContent = error.message || 'Registration failed.';
+      }
+    });
+  </script>
+</body>
+</html>
